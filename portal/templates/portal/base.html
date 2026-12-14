@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}DWR Data Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'portal/style.css' %}">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">DWR <span>Data Portal</span></div>
+    <ul>
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="#">Datasets</a></li>
+      <li><a href="{% url 'stations_list' %}">Stations</a></li>
+      <li><a href="#">About</a></li>
+      {% if user.is_authenticated %}
+        {% if is_field_officer %}
+          <li><a href="{% url 'submit_reading' %}">Submit Reading</a></li>
+          <li><a href="{% url 'my_readings' %}">My Readings</a></li>
+        {% endif %}
+        {% if is_qc_officer %}
+          <li><a href="{% url 'review_queue' %}">Review Queue</a></li>
+        {% endif %}
+        <li><span class="nav-user">{{ user.username }}</span></li>
+        <li>
+          <form action="{% url 'logout' %}" method="post" class="nav-logout-form">
+            {% csrf_token %}
+            <button type="submit" class="nav-logout-btn">Logout</button>
+          </form>
+        </li>
+      {% else %}
+        <li><a href="{% url 'login' %}">Login</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+        <li class="message message-{{ message.tags }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Department of Water Resources, The Gambia. All rights reserved.</p>
+    <p>Ministry of Fisheries, Water Resources and National Assembly Matters</p>
+  </footer>
+
+</body>
+</html>

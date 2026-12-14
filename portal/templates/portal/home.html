@@ -1,0 +1,79 @@
+{% extends "portal/base.html" %}
+
+{% block content %}
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Department of Water Resources</h1>
+    <h3>Ministry of Fisheries, Water Resources and National Assembly Matters</h3>
+    <p>The Gambia's centralised hydrological and meteorological data platform.</p>
+    <a href="#" class="btn">Browse Datasets</a>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat"><h2>12</h2><p>Monitoring Stations</p></div>
+    <div class="stat"><h2>8</h2><p>Data Categories</p></div>
+    <div class="stat"><h2>2</h2><p>Data Types</p></div>
+    <div class="stat"><h2>2026</h2><p>Year Established</p></div>
+  </div>
+
+  <!-- Data Categories -->
+  <div class="section">
+    <h2>Available Data Categories</h2>
+
+    <div class="category-group">
+      <h3 class="group-title">🌊 Hydrological Data</h3>
+      <div class="cards">
+        <div class="card">
+          <div class="icon">🌧️</div>
+          <h3>Rainfall</h3>
+          <p>Daily and monthly precipitation records across all stations.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🌊</div>
+          <h3>River Levels</h3>
+          <p>Water level readings from river monitoring points.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💧</div>
+          <h3>Groundwater</h3>
+          <p>Borehole and aquifer depth measurements.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💦</div>
+          <h3>Evaporation</h3>
+          <p>Evaporation and evapotranspiration data records.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-group">
+      <h3 class="group-title">🌤️ Meteorological Data</h3>
+      <div class="cards">
+        <div class="card">
+          <div class="icon">🌡️</div>
+          <h3>Temperature</h3>
+          <p>Daily maximum, minimum and mean temperature records.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💨</div>
+          <h3>Wind Speed</h3>
+          <p>Wind speed and direction measurements across stations.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🌫️</div>
+          <h3>Humidity</h3>
+          <p>Relative humidity readings from weather stations.</p>
+        </div>
+        <div class="card">
+          <div class="icon">☀️</div>
+          <h3>Sunshine Hours</h3>
+          <p>Daily sunshine duration and solar radiation data.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+{% endblock %}

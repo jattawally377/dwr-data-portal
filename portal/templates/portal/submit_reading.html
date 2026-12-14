@@ -1,0 +1,21 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Submit Reading — DWR Data Portal{% endblock %}
+
+{% block content %}
+  <div class="form-wrap">
+    <div class="form-card">
+      <h2>Submit a Reading</h2>
+
+      {% if not form.fields.station.queryset.exists %}
+        <p class="auth-error">You have no assigned stations. Contact an administrator.</p>
+      {% else %}
+        <form method="post">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn">Submit</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Login — DWR Data Portal{% endblock %}
+
+{% block content %}
+  <div class="auth-wrap">
+    <form class="auth-card" method="post">
+      {% csrf_token %}
+      <h2>Staff Login</h2>
+
+      {% if form.errors %}
+        <p class="auth-error">Incorrect username or password. Please try again.</p>
+      {% endif %}
+
+      <label for="{{ form.username.id_for_label }}">Username</label>
+      {{ form.username }}
+
+      <label for="{{ form.password.id_for_label }}">Password</label>
+      {{ form.password }}
+
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="btn">Log In</button>
+    </form>
+  </div>
+{% endblock %}

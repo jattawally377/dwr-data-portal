@@ -1,0 +1,45 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Review Reading — DWR Data Portal{% endblock %}
+
+{% block content %}
+  <div class="form-wrap">
+    <div class="form-card review-card">
+      <h2>Review Reading</h2>
+
+      <table class="reading-detail">
+        <tr><th>Station</th><td>{{ reading.station.name }}</td></tr>
+        <tr><th>Parameter</th><td>{{ reading.parameter.name }} ({{ reading.parameter.unit }})</td></tr>
+        <tr><th>Value</th><td>{{ reading.value }}</td></tr>
+        <tr><th>Measured at</th><td>{{ reading.measurement_time }}</td></tr>
+        <tr><th>Source</th><td>{{ reading.get_source_channel_display }}</td></tr>
+        {% if reading.submitted_by %}<tr><th>Submitted by</th><td>{{ reading.submitted_by.username }}</td></tr>{% endif %}
+      </table>
+
+      {% if flags %}
+        <div class="qc-flag-box">
+          <strong>Automated flags:</strong>
+          <ul>
+            {% for flag in flags %}<li>{{ flag.note }}</li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      <form method="post">
+        {% csrf_token %}
+
+        <label for="id_note">Note</label>
+        <textarea id="id_note" name="note" rows="3" placeholder="Required for reject or correct"></textarea>
+
+        <label for="id_corrected_value">Corrected value (only needed to correct)</label>
+        <input id="id_corrected_value" type="number" step="any" name="corrected_value">
+
+        <div class="review-actions">
+          <button type="submit" name="action" value="validate" class="btn btn-accept">Validate</button>
+          <button type="submit" name="action" value="correct" class="btn btn-correct">Correct</button>
+          <button type="submit" name="action" value="reject" class="btn btn-reject">Reject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

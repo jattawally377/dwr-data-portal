@@ -1,0 +1,40 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Review Queue — DWR Data Portal{% endblock %}
+
+{% block content %}
+  <div class="section">
+    <h2>QC Review Queue</h2>
+
+    {% if rows %}
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Flag</th>
+            <th>Station</th>
+            <th>Parameter</th>
+            <th>Value</th>
+            <th>Measured At</th>
+            <th>Source</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for reading, flagged in rows %}
+            <tr>
+              <td>{% if flagged %}<span class="qc-flag">Flagged</span>{% endif %}</td>
+              <td>{{ reading.station.name }}</td>
+              <td>{{ reading.parameter.name }} ({{ reading.parameter.unit }})</td>
+              <td>{{ reading.value }}</td>
+              <td>{{ reading.measurement_time }}</td>
+              <td>{{ reading.get_source_channel_display }}</td>
+              <td><a href="{% url 'review_reading' reading.id %}" class="table-link">Review</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>Nothing waiting for review.</p>
+    {% endif %}
+  </div>
+{% endblock %}
